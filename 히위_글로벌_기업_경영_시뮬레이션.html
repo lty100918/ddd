@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>히위 글로벌 기업 경영 시뮬레이션</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0b1020;color:#f7f8fc;font-family:Arial,"Noto Sans KR",sans-serif}
+.app{max-width:980px;margin:auto;min-height:100vh;background:#151d31}
+header{padding:25px;background:linear-gradient(135deg,#111827,#334e8c)}
+header h1{margin:0;font-size:30px}header p{margin:7px 0 0;color:#cbd5e1}
+nav{display:grid;grid-template-columns:repeat(6,1fr);background:#090e18}
+nav button{border:0;background:none;color:#aeb9cc;padding:14px 4px;font-weight:bold;cursor:pointer}
+nav button.active{background:#243654;color:#fff}
+main{padding:18px}.screen{display:none}.screen.active{display:block}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.card,.panel{background:#202d45;border-radius:15px;padding:16px}.panel{margin:14px 0}
+.label{font-size:12px;color:#a6b5cc}.value{font-size:22px;font-weight:bold;margin-top:5px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.employee,.product,.event{background:#172338;border-radius:11px;padding:12px;margin:8px 0}
+.employee{display:flex;justify-content:space-between}.rank{font-size:12px;color:#7dd3fc}
+button.action{border:0;border-radius:9px;padding:10px 14px;margin:4px;background:#3478ed;color:white;font-weight:bold;cursor:pointer}
+button.green{background:#16855d}button.red{background:#a63c4c}
+.notice{padding:11px;border-radius:9px;background:#153b35;color:#b7f7df}
+table{width:100%;border-collapse:collapse}th,td{padding:9px;border-bottom:1px solid #3a4860;text-align:center}
+.log{background:#0e1727;padding:13px;border-radius:10px;line-height:1.8;min-height:110px}
+.bar{height:9px;background:#0e1727;border-radius:10px;overflow:hidden}.bar i{display:block;height:100%;background:#4d8cf7}
+@media(max-width:700px){.cards{grid-template-columns:repeat(2,1fr)}.grid2{grid-template-columns:1fr}nav button{font-size:10px}}
+</style>
+</head>
+<body>
+<div class="app">
+<header>
+<h1>👑 HIIWY · 히위</h1>
+<p>인터넷 쇼핑몰에서 시작해 세계적인 브랜드 기업이 된 히위의 경영 시뮬레이션</p>
+</header>
+
+<nav>
+<button class="active" onclick="show('home',this)">🏠 본사</button>
+<button onclick="show('staff',this)">👥 조직</button>
+<button onclick="show('brand',this)">⭐ 브랜드</button>
+<button onclick="show('business',this)">🌎 사업</button>
+<button onclick="show('finance',this)">💰 재무</button>
+<button onclick="show('events',this)">🎲 이벤트</button>
+</nav>
+
+<main>
+<section id="home" class="screen active">
+<h2>히위 글로벌 본사</h2>
+<div class="cards">
+<div class="card"><div class="label">월 매출</div><div class="value" id="sales">1,200억원</div></div>
+<div class="card"><div class="label">월 순이익</div><div class="value" id="profit">280억원</div></div>
+<div class="card"><div class="label">보유 현금</div><div class="value" id="cash">2,000억원</div></div>
+<div class="card"><div class="label">기업 가치</div><div class="value" id="value">3조원</div></div>
+</div>
+<div class="panel">
+<h3>🏆 히위의 역사</h3>
+<p><b>인터넷 쇼핑몰 → 인기 브랜드 → 글로벌 기업</b></p>
+<p>히위는 온라인 쇼핑몰로 시작해 독특한 브랜드와 제품으로 폭발적인 인기를 얻었으며, 현재는 세계적인 패션·라이프스타일 기업으로 성장했습니다.</p>
+<div class="notice" id="status">현재 히위는 세계 시장에서 강력한 브랜드 영향력을 가지고 있습니다.</div>
+</div>
+<div class="grid2">
+<div class="panel"><h3>⭐ 브랜드 인지도</h3><b id="brandScore">92</b> / 100<div class="bar"><i id="brandBar" style="width:92%"></i></div></div>
+<div class="panel"><h3>🌎 글로벌 진출</h3><b id="globalScore">75</b> / 100<div class="bar"><i id="globalBar" style="width:75%"></i></div></div>
+</div>
+</section>
+
+<section id="staff" class="screen">
+<h2>👥 히위 조직도</h2>
+<div class="panel" id="staffList"></div>
+</section>
+
+<section id="brand" class="screen">
+<h2>⭐ 브랜드 경영</h2>
+<div class="panel">
+<h3>신제품 출시</h3>
+<p>히위의 새로운 패션·라이프스타일 제품을 출시해 브랜드 가치를 높입니다.</p>
+<button class="action green" onclick="launch()">🔥 신제품 출시 (50억원)</button>
+<button class="action" onclick="collab()">🤝 유명 브랜드 협업 (80억원)</button>
+<p id="brandMsg"></p>
+</div>
+<div class="panel">
+<h3>현재 브랜드 지표</h3>
+<p>브랜드 인지도: <b id="brandScore2">92</b></p>
+<p>글로벌 인지도: <b id="globalScore2">75</b></p>
+<p>팬 충성도: <b id="fans">88</b></p>
+</div>
+</section>
+
+<section id="business" class="screen">
+<h2>🌎 글로벌 사업</h2>
+<div class="panel">
+<button class="action green" onclick="overseas()">🌎 해외 진출 (150억원)</button>
+<button class="action" onclick="store()">🏬 글로벌 플래그십 매장 (100억원)</button>
+<p id="businessMsg"></p>
+</div>
+<table>
+<tr><th>사업</th><th>상태</th><th>영향</th></tr>
+<tr><td>온라인 쇼핑몰</td><td>세계적 규모</td><td>★★★★★</td></tr>
+<tr><td>패션 브랜드</td><td>글로벌 운영</td><td>★★★★★</td></tr>
+<tr><td>해외 법인</td><td>확장 중</td><td>★★★★☆</td></tr>
+<tr><td>플래그십 매장</td><td>운영 중</td><td>★★★★☆</td></tr>
+</table>
+</section>
+
+<section id="finance" class="screen">
+<h2>💰 재무 관리</h2>
+<div class="panel">
+<p>현금: <b id="cash2">2,000억원</b></p>
+<p>월 매출: <b id="sales2">1,200억원</b></p>
+<p>월 순이익: <b id="profit2">280억원</b></p>
+<button class="action" onclick="welfare()">👥 직원 복지 투자 (30억원)</button>
+<button class="action red" onclick="saveMoney()">📉 긴축 경영</button>
+<p id="financeMsg"></p>
+</div>
+</section>
+
+<section id="events" class="screen">
+<h2>🎲 글로벌 기업 이벤트</h2>
+<div class="panel">
+<p>회장님, 회사에 새로운 일이 발생했습니다.</p>
+<button class="action" onclick="randomEvent()">🎲 이벤트 발생</button>
+<div class="log" id="eventLog">버튼을 눌러 랜덤 이벤트를 발생시키십시오.</div>
+</div>
+</section>
+</main>
+</div>
+
+<script>
+let s={sales:1200,profit:280,cash:2000,value:30000,brand:92,global:75,fans:88};
+const staff=[
+["이태윤","회장","히위의 창업자이자 최종 경영 의사결정 담당"],
+["정시우","대표이사","회장의 경영 방침을 실행하고 글로벌 회사 운영 총괄"],
+["김시후","사장","주요 사업과 각 부문의 경영 관리"],
+["박우진","부장","부서 목표 설정과 직원 업무 성과 관리"],
+["차원비","차장","부장 보좌 및 실무 업무 조율"],
+["김주빈","과장","팀 프로젝트와 세부 업무 관리"],
+["신민준","대리","실무 진행 및 팀 업무 지원"],
+["김지훈","사원","담당 업무 수행 및 조직 지원"],
+["이승준","청소부 총괄","본사 시설 청결 및 환경 관리 총괄"],
+["박현원","청소부 총괄 2인자","청소·환경 관리 현장 업무 및 총괄 보조"]
+];
+function show(id,b){document.querySelectorAll(".screen").forEach(x=>x.classList.remove("active"));document.getElementById(id).classList.add("active");document.querySelectorAll("nav button").forEach(x=>x.classList.remove("active"));b.classList.add("active")}
+function renderStaff(){staffList.innerHTML=staff.map(x=>`<div class="employee"><span><b>${x[0]}</b><br><span class="rank">${x[1]}</span><br>${x[2]}</span></div>`).join("")}
+function update(){
+sales.textContent=s.sales.toLocaleString()+"억원";sales2.textContent=s.sales.toLocaleString()+"억원";
+profit.textContent=s.profit.toLocaleString()+"억원";profit2.textContent=s.profit.toLocaleString()+"억원";
+cash.textContent=s.cash.toLocaleString()+"억원";cash2.textContent=s.cash.toLocaleString()+"억원";
+value.textContent=s.value>=10000?(s.value/10000).toFixed(1)+"조원":s.value+"억원";
+brandScore.textContent=s.brand;brandScore2.textContent=s.brand;brandBar.style.width=s.brand+"%";
+globalScore.textContent=s.global;globalScore2.textContent=s.global;globalBar.style.width=s.global+"%";fans.textContent=s.fans;
+}
+function launch(){if(s.cash<50)return alert("현금이 부족합니다.");s.cash-=50;s.sales+=80;s.profit+=25;s.value+=500;s.brand=Math.min(100,s.brand+3);s.fans=Math.min(100,s.fans+4);brandMsg.textContent="🔥 신제품이 대박을 기록했습니다!";update()}
+function collab(){if(s.cash<80)return alert("현금이 부족합니다.");s.cash-=80;s.sales+=130;s.profit+=35;s.value+=900;s.brand=Math.min(100,s.brand+5);s.global=Math.min(100,s.global+4);brandMsg.textContent="🤝 글로벌 협업 성공! 히위의 인지도가 크게 상승했습니다.";update()}
+function overseas(){if(s.cash<150)return alert("현금이 부족합니다.");s.cash-=150;s.sales+=180;s.profit+=45;s.value+=1500;s.global=Math.min(100,s.global+8);businessMsg.textContent="🌎 해외 진출 성공! 글로벌 매출이 증가했습니다.";update()}
+function store(){if(s.cash<100)return alert("현금이 부족합니다.");s.cash-=100;s.sales+=100;s.profit+=25;s.value+=700;s.global=Math.min(100,s.global+5);businessMsg.textContent="🏬 플래그십 매장이 성공적으로 개장했습니다.";update()}
+function welfare(){if(s.cash<30)return alert("현금이 부족합니다.");s.cash-=30;s.fans=Math.min(100,s.fans+2);financeMsg.textContent="😊 직원 복지에 투자했습니다. 조직 분위기가 좋아졌습니다.";update()}
+function saveMoney(){s.cash+=70;s.profit+=20;s.fans=Math.max(0,s.fans-4);financeMsg.textContent="📉 비용을 절감했습니다. 현금은 늘었지만 직원 만족도가 조금 떨어졌습니다.";update()}
+function randomEvent(){
+const e=[
+["🎉 초대형 계약","세계적인 유통사와 초대형 계약을 체결했습니다!",220,55,1800,3,5],
+["🔥 신제품 대박","신제품이 전 세계 SNS에서 화제가 되었습니다!",150,40,1200,4,7],
+["🌎 해외 시장 급성장","해외 시장의 히위 수요가 폭발했습니다!",180,45,1500,1,8],
+["⚠️ 공급망 문제","예상하지 못한 공급 문제로 비용이 발생했습니다.",-80,-20,-500,-2,-3],
+["🏆 브랜드 어워드","히위가 세계적인 브랜드 시상식에서 상을 받았습니다!",90,25,900,3,4]
+];
+let x=e[Math.floor(Math.random()*e.length)];s.sales=Math.max(0,s.sales+x[2]);s.profit=Math.max(0,s.profit+x[3]);s.value=Math.max(0,s.value+x[4]);s.brand=Math.max(0,Math.min(100,s.brand+x[5]));s.global=Math.max(0,Math.min(100,s.global+x[6]));
+eventLog.innerHTML=`<b>${x[0]}</b><br>${x[1]}<br><br>매출 ${x[2]>=0?"+":""}${x[2]}억원 · 순이익 ${x[3]>=0?"+":""}${x[3]}억원`;
+status.textContent=x[1];update()
+}
+renderStaff();update();
+</script>
+</body>
+</html>
